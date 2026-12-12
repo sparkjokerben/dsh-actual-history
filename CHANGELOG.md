@@ -1,0 +1,23 @@
+## 0.1.1 (2026-12-12)
+
+### 🚀 Features
+
+- **actual-history:** 缺少 GoofToken UI 时提示安装而不是静默停用 ([afd52e851](https://github.com/sparkjokerben/gooftoken/commit/afd52e851))
+- **actual-history:** hide claimed turns from the native chat rail ([8d2140613](https://github.com/sparkjokerben/gooftoken/commit/8d2140613))
+- **actual-history:** show the original stand-in for replay copies ([882912405](https://github.com/sparkjokerben/gooftoken/commit/882912405))
+- **actual-history:** re-anchor compaction summaries at their surface slot ([1fe7d2819](https://github.com/sparkjokerben/gooftoken/commit/1fe7d2819))
+- **actual-history:** filter native conversation views with surface claims ([a4fe3c1b4](https://github.com/sparkjokerben/gooftoken/commit/a4fe3c1b4))
+
+### 🩹 Fixes
+
+- **history-plugins:** 运行中关闭 GoofToken UI 时提示并在恢复后自动复原 ([ffbf37e70](https://github.com/sparkjokerben/gooftoken/commit/ffbf37e70))
+- **actual-history:** reveal the surface boundary on user enable ([0775e238c](https://github.com/sparkjokerben/gooftoken/commit/0775e238c))
+- **actual-history:** resolve compacted spans cut by the loaded window head ([10cf74ebe](https://github.com/sparkjokerben/gooftoken/commit/10cf74ebe))
+- **actual-history:** fold replaced compaction cards into the current surface ([c86be2010](https://github.com/sparkjokerben/gooftoken/commit/c86be2010))
+- **actual-history:** hide slash-command receipts that are not model context ([bd0fcb084](https://github.com/sparkjokerben/gooftoken/commit/bd0fcb084))
+- **actual-history:** drop chrome of turns without a visible message row ([70b520fa5](https://github.com/sparkjokerben/gooftoken/commit/70b520fa5))
+- **actual-history:** preserve the native prompt chain and narrow turn claims ([95f363bc7](https://github.com/sparkjokerben/gooftoken/commit/95f363bc7))
+
+### ❤️ Thank You
+
+- sparkjokerben

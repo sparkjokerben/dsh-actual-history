@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Actual model history",
+    "description": "Adds a per-session toggle in the conversation header that switches the native Chat and Trajectory views between the default transcript and the history the model actually sees, hiding messages replaced by compaction. Rendering stays native and adapts to other UI plugins. Requires the GoofToken UI plugin.",
+    "detail": "docs/DETAIL.md"
+  }
+}

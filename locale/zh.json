@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "模型实际历史",
+    "description": "在会话头部增加按会话生效的切换，让原生 Chat / Trajectory 视图在默认转录与模型实际看到的历史之间切换；被压缩替换的消息会隐藏，渲染仍由原生视图完成并适配其他 UI 插件。需要 GoofToken UI 插件。",
+    "detail": "docs/DETAIL.md"
+  }
+}
