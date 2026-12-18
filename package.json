@@ -1,6 +1,6 @@
 {
   "name": "@gooftoken/dsh-actual-history",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "DeepSeek Harness plugin: switch native conversation views between the default transcript and the history the model actually sees.",
   "license": "Apache-2.0",
   "repository": {
@@ -48,8 +48,8 @@
     "includedScripts": []
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-session": "0.3.0-rc.3",
-    "@deepseek-ai/dsh-llm": "0.3.0-rc.3",
+    "@deepseek-ai/dsh-session": "0.3.0-rc.4",
+    "@deepseek-ai/dsh-llm": "0.3.0-rc.4",
     "@types/node": "^24.0.0",
     "typescript": "^5.9.3",
     "vitest": "^5.1.0"
