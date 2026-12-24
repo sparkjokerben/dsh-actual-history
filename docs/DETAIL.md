@@ -30,7 +30,8 @@ shared service currently hides.
   prompt nodes and replacement records stay visible; the native
   prompt-inspection chain relies on their context.
 - **Compaction cards**: manual and automatic compactions are re-anchored to the
-  surface slot by the shared service, titled "context compacted".
+  surface slot by the shared service, titled "context compacted"; the
+  compaction's own receipt is not shown, only the card.
 - **Both views**: Chat and Trajectory apply the same filtering; the toggle is
   display-only.
 - **Shared UI plugin required**: history adaptation comes from

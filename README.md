@@ -28,7 +28,8 @@ visible. That reads the session log only and never calls the model.
 - Request rows, shadowed prompt nodes and replacement-origin records stay
   visible: the native prompt-inspection chain needs their contexts.
 - The compaction card is re-anchored to the surface slot and shows the native
-  "context compacted" title.
+  "context compacted" title; a compaction never renders its own receipt beside
+  the card.
 - Applies to both Chat and Trajectory; the toggle only changes the display.
 
 ## Install
