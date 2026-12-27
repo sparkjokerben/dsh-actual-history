@@ -1,3 +1,7 @@
+## 0.1.8 (2026-12-27)
+
+This was a version bump only for dsh-actual-history to align it with other projects, there were no code changes.
+
 ## 0.1.7 (2026-12-24)
 
 ### 🚀 Features
