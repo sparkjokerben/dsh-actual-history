@@ -1,43 +1,17 @@
-# @gooftoken/dsh-actual-history
+# 模型实际历史
 
-DeepSeek Harness plugin: switch native conversation views between the default
-transcript and the history the model actually sees.
+「模型实际历史」为 DeepSeek Harness 的会话增加一个按会话生效的显示切换，让 Chat 和 Trajectory 视图可以在完整对话记录与模型当前实际看到的历史之间切换。
 
-The conversation header gains a per-session toggle. Turn it on and the native
-Chat and Trajectory views stop showing messages that a compaction replaced;
-what remains is the history the model actually receives. Turn it off to see the
-full transcript again. Nothing is written to the session log and the model
-context is never changed.
+## 功能
 
-## Usage
+- 在会话头部提供 **实际历史** 切换，位置与 Chat / Trajectory 视图切换相邻。
+- 关闭时显示完整对话记录。开启后只保留模型当前实际可见的历史，被压缩替换的消息会隐藏，方便核对模型拿到了哪些内容。
+- 切换状态按会话分别保存，刷新页面或重新打开会话后仍然保留。
+- 同时作用于 Chat 与 Trajectory 视图，并沿用 DSH 原生消息、工具调用与压缩卡片的显示方式。
+- 鼠标悬停在切换按钮上时，可以查看当前隐藏了多少条消息。
 
-Click **Actual history** in the conversation header, next to the Chat and
-Trajectory switch. The choice is per session and persisted in `localStorage`, so
-it survives reloads and leaves other sessions untouched. Its tooltip reports how
-many loaded messages are currently hidden. A session whose history was never
-compacted shows no difference.
+## 使用
 
-When the loaded window holds only the post-compaction tail, turning the mode on
-pages local history back to the current surface boundary so the switch is
-visible. That reads the session log only and never calls the model.
+在会话头部点击 **实际历史** 即可切换。每个会话可以单独选择查看完整记录或模型实际历史。切换只改变当前视图的显示方式，会话日志、导出内容和模型上下文保持原样。
 
-## Limits
-
-- Only the loaded history window is filtered; older messages are not fetched.
-- Events claimed exclusively by another UI plugin stay visible.
-- Request rows, shadowed prompt nodes and replacement-origin records stay
-  visible: the native prompt-inspection chain needs their contexts.
-- The compaction card is re-anchored to the surface slot and shows the native
-  "context compacted" title; a compaction never renders its own receipt beside
-  the card.
-- Applies to both Chat and Trajectory; the toggle only changes the display.
-
-## Install
-
-Install the bundle into a profile from **Plugins > Add plugin**, or with
-`plugin_manager`, together with `@gooftoken/dsh-gooftoken-ui`. Without it the
-plugin still loads, shows a bottom reminder naming the missing plugin and the
-install command, and registers no header toggle. The reminder follows the
-provider at runtime, so disabling and re-enabling it needs no page reload.
-
-Apache-2.0 licensed.
+启用时请一并启用 Gooftoken UI 插件，以加载共享的历史适配。
