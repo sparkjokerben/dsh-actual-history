@@ -1,12 +1,3 @@
-/**
- * Browser half of @gooftoken/dsh-actual-history.
- *
- * Declares one per-Session mode: show the history the model actually sees.
- * The native surface adaptation (folding compaction replacements, choosing the
- * events to claim, re-anchoring compaction cards and filtering the rail) lives
- * in @gooftoken/dsh-gooftoken-ui.history; this plugin only persists the mode and
- * renders the header toggle.
- */
 window.__ModuleLoader__.load({
   id: '@gooftoken/dsh-actual-history',
   factory(require) {
@@ -14,12 +5,9 @@ window.__ModuleLoader__.load({
     const h = React.createElement
     const NS = 'actual-history'
     const STORAGE_PREFIX = 'dsh.actual-history.'
-    /** Plugin that owns the shared history service this half cannot run without. */
     const REQUIRED_PLUGIN = '@gooftoken/dsh-gooftoken-ui'
-    /** Bounded wait for a late-activating provider before the reminder appears. */
     const DEPENDENCY_RETRY_MS = 300
     const DEPENDENCY_RETRIES = 10
-    /** Keep watching an established provider so a runtime disable is reported too. */
     const REMOVAL_POLL_MS = 1000
 
     const zh = {
@@ -47,7 +35,6 @@ window.__ModuleLoader__.load({
 .dah-toggle:focus-visible{outline:2px solid var(--dsw-alias-brand-primary,#2f6fed);outline-offset:2px}
 `
 
-    /** Minimal observable store shared with slot hooks. */
     function createStore(initial) {
       let value = initial
       const listeners = new Set()
@@ -65,7 +52,6 @@ window.__ModuleLoader__.load({
       }
     }
 
-    /** Logo: stacked history rows with one row hidden. */
     function ToggleGlyph() {
       return h('svg', {
         width: 14, height: 14, viewBox: '0 0 24 24', 'aria-hidden': true, focusable: false,
@@ -77,7 +63,6 @@ window.__ModuleLoader__.load({
       )
     }
 
-    /** Header toggle bound to one Session's persisted mode. */
     function HistoryToggle({ useEnabled, useHiddenCount, toggle, t }) {
       const enabled = useEnabled(value => value)
       const hidden = useHiddenCount(value => value)
@@ -95,7 +80,6 @@ window.__ModuleLoader__.load({
         }, h(ToggleGlyph), h('span', null, t('toggle.label'))))
     }
 
-    /** Read the per-Session mode preference. */
     function readEnabled(sessionId) {
       try {
         return typeof localStorage !== 'undefined'
@@ -105,7 +89,6 @@ window.__ModuleLoader__.load({
       }
     }
 
-    /** Persist the per-Session mode preference. */
     function writeEnabled(sessionId, enabled) {
       try {
         if (typeof localStorage === 'undefined') return
@@ -116,7 +99,6 @@ window.__ModuleLoader__.load({
       }
     }
 
-    /** Single shared claim so the two history plugins never stack identical reminders. */
     const NOTICE_CLAIM = '__gooftokenMissingUiNotice'
 
     const MISSING_STYLE = `
@@ -127,7 +109,6 @@ window.__ModuleLoader__.load({
 .gw-missing-command{align-self:flex-start;padding:2px 8px;border-radius:6px;background:var(--dsw-alias-bg-layer-2,rgba(0,0,0,.05));font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;user-select:text}
 `
 
-    /** Reminder that names the plugin this half cannot run without. */
     function MissingDependencyNotice(props) {
       const status = React.useSyncExternalStore(props.status.subscribe, props.status.getSnapshot)
       if (status !== 'missing' || !claimMissingNotice('actual-history')) return null
@@ -140,19 +121,12 @@ window.__ModuleLoader__.load({
           h('code', { className: 'gw-missing-command' }, t('missing.command', { plugin: REQUIRED_PLUGIN }))))
     }
 
-    /** Claim the reminder; whichever history plugin shows it first owns it. */
     function claimMissingNotice(owner) {
       if (typeof window === 'undefined') return true
       if (window[NOTICE_CLAIM] === undefined) window[NOTICE_CLAIM] = owner
       return window[NOTICE_CLAIM] === owner
     }
 
-    /**
-     * Watch the shared service: explain its absence, and keep watching so a
-     * provider disabled at runtime is reported too.
-     * @param ctx - browser root context.
-     * @param status - observable status store.
-     */
     function watchDependency(ctx, status) {
       let timer = null
       let misses = 0
@@ -188,23 +162,15 @@ window.__ModuleLoader__.load({
 
     const inject = ['slots', 'locale']
 
-    /**
-     * Register the dictionary, then the toggle once the shared history service
-     * exists; without it, explain the gap instead of staying silently inert.
-     * @param ctx - browser root context.
-     */
     function apply(ctx) {
       const records = new Map()
       ctx.effect(() => ctx.locale.register(NS, { zh, en }), 'actual-history: dictionaries')
       const t = ctx.locale.bind(NS)
       const status = createStore('waiting')
-      // Inspectable from the page console: undefined means this build is stale.
       if (typeof window !== 'undefined') {
         const watches = window.__gooftokenUiWatch ??= {}
         watches.actualHistory = status
       }
-      // A child fiber owns the toggle, so a provider removed at runtime
-      // unloads it and a restored one mounts it again.
       ctx.inject(['gooftokenUi'], (scope) => {
         status.set('ready')
         registerFeature(scope, scope.get('gooftokenUi'), records, t)
@@ -218,7 +184,6 @@ window.__ModuleLoader__.load({
       watchDependency(ctx, status)
     }
 
-    /** Register the header toggle and declare the mode to the shared adapter. */
     function registerFeature(ctx, ui, records, t) {
       const recordOf = (sessionId) => {
         let record = records.get(sessionId)
@@ -231,7 +196,6 @@ window.__ModuleLoader__.load({
           records.set(sessionId, record)
           ui.history.setActualHistory(sessionId, record.enabled.getSnapshot())
         } else {
-          // A Session can be re-listed with a fresh adapter record.
           record.hidden = ui.history.hiddenCount(sessionId)
         }
         return record
@@ -261,8 +225,6 @@ window.__ModuleLoader__.load({
       }, HistoryToggle))
 
       ctx.effect(() => () => {
-        // The provider may already be gone when this fiber unloads; there is
-        // no mode to clear in that case.
         if (ctx.get('gooftokenUi') !== undefined) {
           for (const sessionId of records.keys()) ui.history.setActualHistory(sessionId, false)
         }

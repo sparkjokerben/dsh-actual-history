@@ -23,7 +23,6 @@ afterEach(() => {
   if (globalThis.window !== undefined) delete globalThis.window.__gooftokenMissingUiNotice
 })
 
-/** Minimal React surface the factory touches at definition and render time. */
 const react = {
   Fragment: Symbol.for('react.fragment'),
   createElement(type, props, ...children) {
@@ -200,8 +199,6 @@ describe('service declaration', () => {
       const h = harness({ missing: true })
       apply(h.ctx)
       const notice = h.slots.find(entry => entry.id === 'actual-history.missing-dependency')
-      // Simulate the provider activating after this plugin: the service appears
-      // and the deferred injection callback runs.
       h.ctx.get = name => (name === 'gooftokenUi' ? h.service : undefined)
       vi.advanceTimersByTime(300)
       expect(notice.inject().status.getSnapshot()).toBe('ready')
